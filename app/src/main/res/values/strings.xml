@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Teams</string>
+    <string name="show_a_list_of_teams">Show a list of Teams</string>
+    <string name="show_the_map">Show the Map</string>
+    <string name="show_the_settings">Show the Settings</string>
+    <string name="team_list">Team List</string>
+    <string name="settings">Settings</string>
+    <string name="map">Map</string>
+</resources>

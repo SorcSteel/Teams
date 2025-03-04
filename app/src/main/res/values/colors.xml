@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="orange">#FFA005</color>
+    <color name="blue">#FF0000FF</color>
+    <color name="cornflowerblue">#FF6495ED</color>
+    <color name="purple">#8A00C4</color>
+    <color name="navbar_background">#00008B</color>
+
+</resources>
