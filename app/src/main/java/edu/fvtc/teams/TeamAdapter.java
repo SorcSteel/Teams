@@ -40,11 +40,11 @@ public class  TeamAdapter extends RecyclerView.Adapter {
             itemView.setOnClickListener(onItemClickListener);
         }
 
-        public TextView getName()
+        public TextView getTvName()
         {
             return tvName;
         }
-        public TextView getCity()
+        public TextView getTvCity()
         {
             return tvCity;
         }
@@ -84,8 +84,8 @@ public class  TeamAdapter extends RecyclerView.Adapter {
         Log.d(TAG, "onBindViewHolder: " + teamData.get(position));
         TeamViewHolder teamViewHolder = (TeamViewHolder) holder;
 
-        teamViewHolder.getName().setText(teamData.get(position).getName());
-        teamViewHolder.getCity().setText(teamData.get(position).getCity());
+        teamViewHolder.getTvName().setText(teamData.get(position).getName());
+        teamViewHolder.getTvCity().setText(teamData.get(position).getCity());
         teamViewHolder.getTvIsFavorite().setText(String.valueOf(teamData.get(position).getIsFavorite()));
 
         // Set up the click listener on the delete button.

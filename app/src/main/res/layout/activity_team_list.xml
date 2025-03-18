@@ -14,7 +14,9 @@
         android:id="@+id/rvTeams"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-
+        app:layout_constraintBottom_toTopOf="@+id/navbar"
         />
+
+        <include layout="@layout/navbar" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
