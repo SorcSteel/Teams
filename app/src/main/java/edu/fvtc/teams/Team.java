@@ -1,0 +1,126 @@
+package edu.fvtc.teams;
+
+import java.io.Serializable;
+
+public class Team implements Serializable {
+    private int id;
+    private String name;
+    private String city;
+    private String cellphone;
+    private float rating;
+    private boolean isfavorite;
+    private int imgId;
+    private Double latitude;
+    private Double longitude;
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    @Override
+    public String toString()
+    {
+        return "Id: " + id +
+                ", name: " + name +
+                ", city: " + city +
+                ", cellphone: " + cellphone +
+                ", rating: " + rating +
+                ", isfavorite: " + isfavorite +
+                ", imgid: " + imgId +
+                ", latitude: " + latitude +
+                ", longitude: " + longitude;
+    }
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getCellphone() {
+        return cellphone;
+    }
+
+    public void setCellphone(String cellphone) {
+        this.cellphone = cellphone;
+    }
+
+    public float getRating() {
+        return rating;
+    }
+
+    public void setRating(float rating) {
+        this.rating = rating;
+    }
+
+    public boolean getIsFavorite() {
+        return isfavorite;
+    }
+
+    public void setIsFavorite(boolean isfavorite) {
+        this.isfavorite = isfavorite;
+    }
+
+    public int getImgId() {
+        return imgId;
+    }
+
+    public void setImgId(int imgId) {
+        this.imgId = imgId;
+    }
+
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public Team()
+    {
+
+    }
+
+    public Team(int id,
+                String name,
+                String city,
+                String cellphone,
+                float rating,
+                boolean isfavorite,
+                Double latitude,
+                Double longitude,
+                int imgId) {
+        this.id = id;
+        this.name = name;
+        this.city = city;
+        this.cellphone = cellphone;
+        this.rating = rating;
+        this.isfavorite = isfavorite;
+        this.imgId = imgId;
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
+}
