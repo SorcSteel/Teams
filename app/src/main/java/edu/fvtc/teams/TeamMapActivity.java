@@ -26,6 +26,6 @@ public class TeamMapActivity extends AppCompatActivity {
         Navbar.initMapButton(this);
         Navbar.initSettingsButton(this);
 
-        this.setTitle(getString(R.string.map));
+        this.setTitle(getString(R.string.show_the_map));
     }
 }

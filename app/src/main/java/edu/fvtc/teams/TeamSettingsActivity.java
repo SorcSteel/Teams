@@ -26,6 +26,6 @@ public class TeamSettingsActivity extends AppCompatActivity {
         Navbar.initMapButton(this);
         Navbar.initSettingsButton(this);
 
-        this.setTitle(getString(R.string.settings));
+        this.setTitle(getString(R.string.show_the_settings));
     }
 }

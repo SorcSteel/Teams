@@ -7,12 +7,15 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.concurrent.BlockingDeque;
 
 public class  TeamAdapter extends RecyclerView.Adapter {
     private ArrayList<Team> teamData;
@@ -22,18 +25,20 @@ public class  TeamAdapter extends RecyclerView.Adapter {
     private Context parentContext;
 
     public class TeamViewHolder extends RecyclerView.ViewHolder{
-
-        public TextView tvName;
-        public TextView tvCity;
-        public TextView tvIsFavorite;
+        public TextView tvFirstName;
+        public TextView tvLastName;
         public Button btnDelete;
+        private CheckBox chkFavorite;
+        private ImageButton imageButtonPhoto;
 
         //private View.OnClickListener onClickListener;
+
         public TeamViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvName = itemView.findViewById(R.id.name);
-            tvCity = itemView.findViewById(R.id.city);
-            tvIsFavorite = itemView.findViewById(R.id.isfavorite);
+            tvFirstName = itemView.findViewById(R.id.name);
+            tvLastName = itemView.findViewById(R.id.city);
+            chkFavorite = itemView.findViewById(R.id.chkFavorite);
+            imageButtonPhoto = itemView.findViewById(R.id.imgPhoto);
             btnDelete = itemView.findViewById(R.id.btnDelete);
 
             itemView.setTag(this);
@@ -42,25 +47,30 @@ public class  TeamAdapter extends RecyclerView.Adapter {
 
         public TextView getTvName()
         {
-            return tvName;
+            return tvFirstName;
         }
         public TextView getTvCity()
         {
-            return tvCity;
-        }
-        public TextView getTvIsFavorite()
-        {
-            return tvIsFavorite;
+            return tvLastName;
         }
         public Button getBtnDelete()
         {
             return btnDelete;
+        }
+        public CheckBox getChkFavorite()
+        {
+            return chkFavorite;
+        }
+        public ImageButton getImageButtonPhoto()
+        {
+            return imageButtonPhoto;
         }
 
     }
 
     public TeamAdapter(ArrayList<Team> data, Context context)
     {
+        // This is where we pass the data in.
         teamData = data;
         Log.d(TAG, "TeamAdapter: " + data.size());
         parentContext = context;
@@ -82,28 +92,32 @@ public class  TeamAdapter extends RecyclerView.Adapter {
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         Log.d(TAG, "onBindViewHolder: " + teamData.get(position));
-        TeamViewHolder teamViewHolder = (TeamViewHolder) holder;
+        TeamViewHolder TeamViewHolder = (TeamViewHolder) holder;
 
-        teamViewHolder.getTvName().setText(teamData.get(position).getName());
-        teamViewHolder.getTvCity().setText(teamData.get(position).getCity());
-        teamViewHolder.getTvIsFavorite().setText(String.valueOf(teamData.get(position).getIsFavorite()));
+        Log.d(TAG, "onBindViewHolder: " + teamData.get(position).getName());
+        TeamViewHolder.getTvName().setText(teamData.get(position).getName());
+
+        TeamViewHolder.getTvCity().setText(teamData.get(position).getCity());
+        //TeamViewHolder.getTvIsFavorite().setText(String.valueOf(teamData.get(position).getIsFavorite()));
+        TeamViewHolder.getImageButtonPhoto().setImageResource(teamData.get(position).getImgId());
+        TeamViewHolder.getChkFavorite().setChecked(teamData.get(position).getIsFavorite());
+        Log.d(TAG, "onBindViewHolder: " + teamData.get(position));
 
         // Set up the click listener on the delete button.
-        teamViewHolder.getBtnDelete().setOnClickListener(new View.OnClickListener() {
+        TeamViewHolder.getBtnDelete().setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Log.d(TAG, "onClick: Delete");
-                Log.d(TAG, "deleteItem: " + position);
+                Log.d(TAG, "onClick: Delete: " + position);
                 deleteItem(position);
-                // Refresh the screen
-                notifyDataSetChanged();
             }
         });
-
     }
 
     private void deleteItem(int position) {
         teamData.remove(position);
+        Log.d(TAG, "deleteItem: " + position);
+        // Refresh the screen.
+        notifyDataSetChanged();
     }
 
     @Override
