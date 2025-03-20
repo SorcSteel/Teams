@@ -115,9 +115,9 @@ public class FileIO {
         Log.d(TAG, "WriteXMLFile: End");
     }
 
-    public void writeFile(String filename,
-                          AppCompatActivity activity,
-                          String[] items)
+    public static void writeFile(String filename,
+                                 AppCompatActivity activity,
+                                 String[] items)
     {
         try {
             OutputStreamWriter writer = new OutputStreamWriter(activity.openFileOutput(filename, Context.MODE_PRIVATE));
@@ -146,7 +146,7 @@ public class FileIO {
         }
     }
 
-    public ArrayList<String> readFile(String filename, AppCompatActivity activity)
+    public static ArrayList<String> readFile(String filename, AppCompatActivity activity)
     {
         ArrayList<String> items = new ArrayList<String>();
 

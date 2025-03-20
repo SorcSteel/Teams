@@ -16,28 +16,29 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 public class TeamListActivity extends AppCompatActivity {
-public static final String TAG = "TeamListActivity";
-RecyclerView teamList;
-TeamAdapter teamAdapter;
-ArrayList<Team> teams;
+    public static final String TAG = "TeamListActivty";
+    private static final String FILENAME = "teams.txt";
+    RecyclerView teamList;
+    TeamAdapter teamAdapter;
+    ArrayList<Team> teams;
 
-private View.OnClickListener onClickListener = new View.OnClickListener() {
-    @Override
-    public void onClick(View v)
-    {
-        RecyclerView.ViewHolder viewHolder = (RecyclerView.ViewHolder) v.getTag();
-        int position = viewHolder.getAdapterPosition();
+    private View.OnClickListener onClickListener = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            //Log.d(TAG, "onClick: ");
+            RecyclerView.ViewHolder viewHolder = (RecyclerView.ViewHolder) v.getTag();
+            int position = viewHolder.getAdapterPosition();
 
-        Team team = teams.get(position);
-        Log.d(TAG, "onClick: " + team.getName());
+            Team team = teams.get(position);
+            Log.d(TAG, "onClick: " + team.getName());
 
-        Intent intent = new Intent(TeamListActivity.this, TeamEditActivity.class);
-        intent.putExtra("teamid", team.getId());
-        startActivity(intent);
+            Intent intent = new Intent(TeamListActivity.this, TeamEditActivity.class);
+            intent.putExtra("teamid", team.getId());
+            startActivity(intent);
 
+        }
+    };
 
-    }
-};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,24 +51,36 @@ private View.OnClickListener onClickListener = new View.OnClickListener() {
             return insets;
         });
 
-        teams = new ArrayList<Team>();
+        teams = readFromTextFile(this);
 
-        if (teams.size() == 0)
+        if(teams.size() == 0)
         {
-            teams.add(new Team(1, "Packers", "Green Bay", "9203551234", 4.5f, true, 0.0, 0.0, R.drawable.packers ));
-            teams.add(new Team(2, "Vikings", "Minneapolis", "1112223333", 2.5f, false, 0.0, 0.0, R.drawable.vikings ));
-            teams.add(new Team(3, "Lions", "Detroit", "2223334444", 1.3f, true, 0.0, 0.0, R.drawable.lions ));
-            teams.add(new Team(4, "Bears", "Chicago", "3334445555", 2.0f, false, 0.0, 0.0, R.drawable.bears ));
+            teams.add(new Team(1, "Packers", "Green Bay", "9203551234", 4.5f, true,  0.0, 0.0, R.drawable.packers ));
+            teams.add(new Team(2, "Vikings", "Minneapolis", "1112223333", 2.5f, false,  0.0, 0.0, R.drawable.vikings ));
+            teams.add(new Team(3, "Lions", "Detroit", "2223334444", 1.3f, true,  0.0, 0.0, R.drawable.lions ));
+            teams.add(new Team(4, "Bears", "Chicago", "3334445555", 2.0f, false,  0.0, 0.0, R.drawable.bears ));
+
+            FileIO.writeFile(FILENAME, this, createTeamArray(teams));
         }
 
-        // Initialize the buttons
+        // Initial the buttons
         Navbar.initListButton(this);
         Navbar.initMapButton(this);
         Navbar.initSettingsButton(this);
 
         this.setTitle(getString(R.string.team_list));
-
     }
+
+    private String[] createTeamArray(ArrayList<Team> teams) {
+        String[] teamData = new String[teams.size()];
+        for(Integer count = 0; count < teams.size(); count++)
+        {
+            Log.d(TAG, "createTeamArray: " + teams.get(count).toStringDelimited());
+            teamData[count] = teams.get(count).toStringDelimited();
+        }
+        return teamData;
+    }
+
     @Override
     public void onResume()
     {
@@ -77,10 +90,37 @@ private View.OnClickListener onClickListener = new View.OnClickListener() {
         teamList = findViewById(R.id.rvTeams);
         RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(this);
         teamList.setLayoutManager(layoutManager);
-        teamAdapter = new TeamAdapter(teams, this);
+        teamAdapter  = new TeamAdapter(teams, this);
         teamAdapter.setOnItemClickListener(onClickListener);
         teamList.setAdapter(teamAdapter);
 
+
         Log.d(TAG, "onResume: End");
     }
+    public static ArrayList<Team> readFromTextFile(AppCompatActivity activity) {
+        Log.d(TAG, "readFromTextFile: Start");
+        ArrayList<String> strData = FileIO.readFile(FILENAME, activity);
+        Log.d(TAG, "readFromTextFile: After read");
+        ArrayList<Team> teams = new ArrayList<Team>();
+
+        for(String s : strData)
+        {
+            Log.d(TAG, "readFromTextFile: " + s);
+            String[] data = s.split("\\|");
+            teams.add(new Team(
+                    Integer.parseInt(data[0]),
+                    data[1],
+                    data[2],
+                    data[3],
+                    Float.parseFloat(data[4]),
+                    Boolean.parseBoolean(data[5]),
+                    Double.parseDouble(data[6]),
+                    Double.parseDouble(data[7]),
+                    Integer.parseInt(data[8])
+            ));
+        }
+        Log.d(TAG, "readFromTextFile: " + teams.size());
+        return teams;
+    }
+
 }

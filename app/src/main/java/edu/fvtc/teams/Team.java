@@ -30,6 +30,18 @@ public class Team implements Serializable {
                 ", latitude: " + latitude +
                 ", longitude: " + longitude;
     }
+    public String toStringDelimited()
+    {
+        return  id + "|" +
+                name + "|" +
+                city + "|" +
+                cellphone + "|" +
+                rating + "|" +
+                isfavorite + "|" +
+                latitude + "|" +
+                longitude + "|" +
+                imgId;
+    }
     public void setLatitude(Double latitude) {
         this.latitude = latitude;
     }
