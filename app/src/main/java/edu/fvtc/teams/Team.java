@@ -1,8 +1,11 @@
 package edu.fvtc.teams;
 
+import android.util.Log;
+
 import java.io.Serializable;
 
 public class Team implements Serializable {
+    public static final String TAG = "TeamEntity";
     private int id;
     private String name;
     private String city;
@@ -134,5 +137,22 @@ public class Team implements Serializable {
         this.imgId = imgId;
         this.latitude = latitude;
         this.longitude = longitude;
+    }
+
+    public void setControlText(int controlId, String value)
+    {
+        switch (controlId)
+        {
+            case R.id.etName:
+                this.setName(value);
+                break;
+            case R.id.etCity:
+                this.setCity(value);
+                break;
+            case R.id.editCell:
+                this.setCellphone(value);
+                break;
+        }
+        Log.d(TAG, "setControlText: " + value);
     }
 }

@@ -17,7 +17,7 @@ import java.util.ArrayList;
 
 public class TeamListActivity extends AppCompatActivity {
     public static final String TAG = "TeamListActivty";
-    private static final String FILENAME = "teams.txt";
+    public static final String FILENAME = "teams.txt";
     RecyclerView teamList;
     TeamAdapter teamAdapter;
     ArrayList<Team> teams;
@@ -52,7 +52,7 @@ public class TeamListActivity extends AppCompatActivity {
         });
 
         teams = readFromTextFile(this);
-
+        Log.d(TAG, "onCreate: ");
         if(teams.size() == 0)
         {
             teams.add(new Team(1, "Packers", "Green Bay", "9203551234", 4.5f, true,  0.0, 0.0, R.drawable.packers ));
@@ -71,7 +71,7 @@ public class TeamListActivity extends AppCompatActivity {
         this.setTitle(getString(R.string.team_list));
     }
 
-    private String[] createTeamArray(ArrayList<Team> teams) {
+    public static String[] createTeamArray(ArrayList<Team> teams) {
         String[] teamData = new String[teams.size()];
         for(Integer count = 0; count < teams.size(); count++)
         {
@@ -116,8 +116,8 @@ public class TeamListActivity extends AppCompatActivity {
                     Boolean.parseBoolean(data[5]),
                     Double.parseDouble(data[6]),
                     Double.parseDouble(data[7]),
-                    Integer.parseInt(data[8])
-            ));
+                    Integer.parseInt(data[8]))
+            );
         }
         Log.d(TAG, "readFromTextFile: " + teams.size());
         return teams;
