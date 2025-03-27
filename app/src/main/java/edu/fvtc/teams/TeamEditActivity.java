@@ -7,7 +7,9 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.ToggleButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -48,6 +50,8 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         initTextChanged(R.id.etCity);
         initTextChanged(R.id.editCell);
 
+        initToggleButton();
+
         // Initial the buttons
         Navbar.initListButton(this);
         Navbar.initMapButton(this);
@@ -67,7 +71,39 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         }
 
         RebindScreen();
+        setForEditing(false);
         loading = false;
+    }
+
+    private void initToggleButton() {
+        ToggleButton toggleButton = findViewById(R.id.toggleButtonEdit);
+        toggleButton.setChecked(false);
+        toggleButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                setForEditing(toggleButton.isChecked());
+            }
+        });
+    }
+
+    private void setForEditing(boolean checked) {
+        EditText editName = findViewById(R.id.etName);
+        EditText editCity = findViewById(R.id.etCity);
+        EditText editCellPhone = findViewById(R.id.editCell);
+        Button btnRating = findViewById(R.id.btnRating);
+
+        editName.setEnabled(checked);
+        editCity.setEnabled(checked);
+        editCellPhone.setEnabled(checked);
+        btnRating.setEnabled(checked);
+
+        if(checked)
+            editName.requestFocus();
+        else {
+            ScrollView scrollView = findViewById(R.id.scrollView);
+            scrollView.fullScroll(ScrollView.FOCUS_UP);
+        }
+
     }
 
     private void initSaveButton() {
