@@ -4,9 +4,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.Switch;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -68,7 +72,37 @@ public class TeamListActivity extends AppCompatActivity {
         Navbar.initMapButton(this);
         Navbar.initSettingsButton(this);
 
+        initDeleteSwitch();
+        initAddTeamButton();
+
         this.setTitle(getString(R.string.team_list));
+    }
+
+    private void initDeleteSwitch() {
+        SwitchCompat switchDelete = findViewById(R.id.switchDelete);
+
+        switchDelete.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                Log.d(TAG, "onCheckedChanged: ");
+                teamAdapter.setDelete(isChecked);
+                teamAdapter.notifyDataSetChanged();
+            }
+        });
+
+    }
+
+    private void initAddTeamButton() {
+        Button btnAddTeam = findViewById(R.id.buttonAddTeam);
+
+        btnAddTeam.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TeamListActivity.this, TeamEditActivity.class);
+                intent.putExtra("teamid", -1);
+                startActivity(intent);
+            }
+        });
     }
 
     public static String[] createTeamArray(ArrayList<Team> teams) {

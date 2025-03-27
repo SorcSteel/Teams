@@ -114,11 +114,6 @@ public class Team implements Serializable {
         this.longitude = longitude;
     }
 
-    public Team()
-    {
-
-    }
-
     public Team(int id,
                 String name,
                 String city,
@@ -137,6 +132,31 @@ public class Team implements Serializable {
         this.imgId = imgId;
         this.latitude = latitude;
         this.longitude = longitude;
+    }
+    public Team(int id,
+                 String name,
+                 String city,
+                 String cellphone,
+                 float rating,
+                 boolean isfavorite,
+                 int imgId) {
+        this.id = id;
+        this.name = name;
+        this.city = city;
+        this.cellphone = cellphone;
+        this.rating = rating;
+        this.isfavorite = isfavorite;
+        this.imgId = imgId;
+        this.latitude = 0.0;
+        this.longitude = 0.0;
+    }
+
+    public Team()
+    {
+        this.latitude = 0.0;
+        this.longitude = 0.0;
+        this.rating = 0.0f;
+        this.imgId = R.drawable.photoicon;
     }
 
     public void setControlText(int controlId, String value)

@@ -22,6 +22,9 @@ public class  TeamAdapter extends RecyclerView.Adapter {
     private View.OnClickListener onItemClickListener;
     public static final String TAG = "TeamAdapter";
 
+    private boolean isDeleting;
+    public void setDelete(boolean b) { isDeleting = b; }
+
     private Context parentContext;
 
     public class TeamViewHolder extends RecyclerView.ViewHolder{
@@ -111,11 +114,25 @@ public class  TeamAdapter extends RecyclerView.Adapter {
                 deleteItem(position);
             }
         });
+
+        if(isDeleting)
+        {
+            TeamViewHolder.getBtnDelete().setVisibility(View.VISIBLE);
+        }
+        else {
+            TeamViewHolder.getBtnDelete().setVisibility(View.INVISIBLE);
+        }
+
     }
 
     private void deleteItem(int position) {
         teamData.remove(position);
         Log.d(TAG, "deleteItem: " + position);
+
+        //FileIO.writeFile(TeamListActivity.FILENAME,
+        //        parentContext.this,
+        //        TeamListActivity.createTeamArray(teamData));
+
         // Refresh the screen.
         notifyDataSetChanged();
     }

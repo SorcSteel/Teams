@@ -37,8 +37,9 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
             return insets;
         });
 
+
         Bundle extras = getIntent().getExtras();
-        this.setTitle("Team Id:" + extras.getInt("teamid"));
+        this.setTitle("Team Id: " + extras.getInt("teamid"));
         teamId = extras.getInt("teamid");
 
         initRatingButton();
@@ -47,6 +48,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         initTextChanged(R.id.etCity);
         initTextChanged(R.id.editCell);
 
+        // Initial the buttons
         Navbar.initListButton(this);
         Navbar.initMapButton(this);
         Navbar.initSettingsButton(this);
@@ -57,12 +59,11 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         if(teamId == -1)
         {
             // New Team
-
+            team = new Team();
         }
         else {
-            //  Edit an existing team.
+            // Edit an existing team.
             team = teams.get(teamId - 1);
-
         }
 
         RebindScreen();
@@ -71,23 +72,25 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
     private void initSaveButton() {
         Button btnSave = findViewById(R.id.btnSave);
-
         btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (teamId == -1)
+                if(teamId == -1)
                 {
                     // New Team
+                    team.setId(teams.size() + 1);
                     teams.add(team);
-                    Log.d(TAG, "onClick: New Team" + team.toString());
+                    Log.d(TAG, "onClick: New Team: "  + team.toString());
                 }
-                else {
+                else{
                     // Update Team
-                    teams.set(teamId - 1, team);
+                    teams.set(teamId-1, team);
+                    Log.d(TAG, "onClick: Update" + team.toString());
                 }
+
                 FileIO.writeFile(TeamListActivity.FILENAME,
-                          TeamEditActivity.this,
-                                 TeamListActivity.createTeamArray(teams));
+                        TeamEditActivity.this,
+                        TeamListActivity.createTeamArray(teams));
             }
         });
     }
@@ -115,6 +118,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
             }
         });
     }
+
     private void initRatingButton() {
         Button btnRating = findViewById(R.id.btnRating);
 
@@ -138,11 +142,15 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         editCity.setText(team.getCity());
         editCellPhone.setText(team.getCellphone());
         txtRating.setText(String.valueOf(team.getRating()));
+
+
+
     }
 
     @Override
     public void didFinishTeamRaterDialog(float rating) {
         Log.d(TAG, "didFinishTeamRaterDialog: " + rating);
+
         TextView txtRating = findViewById(R.id.txtRating);
         txtRating.setText(String.valueOf(rating));
         team.setRating(rating);
