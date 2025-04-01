@@ -12,6 +12,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -129,9 +130,9 @@ public class  TeamAdapter extends RecyclerView.Adapter {
         teamData.remove(position);
         Log.d(TAG, "deleteItem: " + position);
 
-        //FileIO.writeFile(TeamListActivity.FILENAME,
-        //        parentContext.this,
-        //        TeamListActivity.createTeamArray(teamData));
+        FileIO.writeFile(TeamListActivity.FILENAME,
+                (AppCompatActivity) parentContext,
+                TeamListActivity.createTeamArray(teamData));
 
         // Refresh the screen.
         notifyDataSetChanged();
