@@ -127,12 +127,15 @@ public class  TeamAdapter extends RecyclerView.Adapter {
     }
 
     private void deleteItem(int position) {
-        teamData.remove(position);
         Log.d(TAG, "deleteItem: " + position);
 
-        FileIO.writeFile(TeamListActivity.FILENAME,
-                (AppCompatActivity) parentContext,
-                TeamListActivity.createTeamArray(teamData));
+        //FileIO.writeFile(TeamListActivity.FILENAME,
+        //        (AppCompatActivity) parentContext,
+        //        TeamListActivity.createTeamArray(teamData));
+
+        TeamDataSource ds = new TeamDataSource(parentContext);
+        ds.delete(teamData.get(position));
+        teamData.remove(position);
 
         // Refresh the screen.
         notifyDataSetChanged();

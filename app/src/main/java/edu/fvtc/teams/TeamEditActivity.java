@@ -26,6 +26,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
     ArrayList<Team> teams;
     int teamId;
     boolean loading = true;
+    TeamDataSource ds;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,16 +59,20 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         Navbar.initSettingsButton(this);
 
         // temp
-        teams = TeamListActivity.readFromTextFile(this);
+        //teams = TeamListActivity.readFromTextFile(this);
+        ds = new TeamDataSource(this);
+
 
         if(teamId == -1)
         {
             // New Team
             team = new Team();
+            team.setData();
         }
         else {
             // Edit an existing team.
-            team = teams.get(teamId - 1);
+            //team = teams.get(teamId - 1);
+            team = ds.get(teamId);
         }
 
         RebindScreen();
@@ -114,19 +119,22 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
                 if(teamId == -1)
                 {
                     // New Team
-                    team.setId(teams.size() + 1);
-                    teams.add(team);
+                    //team.setId(teams.size() + 1);
+                    team.setId(ds.getNewId());
+                    //teams.add(team);
+                    ds.insert(team);
                     Log.d(TAG, "onClick: New Team: "  + team.toString());
                 }
                 else{
                     // Update Team
-                    teams.set(teamId-1, team);
+                    //teams.set(teamId-1, team);
+                    ds.update(team);
                     Log.d(TAG, "onClick: Update" + team.toString());
                 }
 
-                FileIO.writeFile(TeamListActivity.FILENAME,
-                        TeamEditActivity.this,
-                        TeamListActivity.createTeamArray(teams));
+                //FileIO.writeFile(TeamListActivity.FILENAME,
+                //        TeamEditActivity.this,
+                //        TeamListActivity.createTeamArray(teams));
             }
         });
     }

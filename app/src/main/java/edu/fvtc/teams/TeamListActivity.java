@@ -55,9 +55,17 @@ public class TeamListActivity extends AppCompatActivity {
             return insets;
         });
 
-        teams = readFromTextFile(this);
+        //teams = readFromTextFile(this);
+
+        TeamDataSource ds = new TeamDataSource(this);
+        teams = ds.get();
+        if(teams.size() == 0) {
+            ds.refreshData();
+            teams = ds.get();
+        }
+
         Log.d(TAG, "onCreate: ");
-        if(teams.size() == 0)
+        /*if(teams.size() == 0)
         {
             teams.add(new Team(1, "Packers", "Green Bay", "9203551234", 4.5f, true,  0.0, 0.0, R.drawable.packers ));
             teams.add(new Team(2, "Vikings", "Minneapolis", "1112223333", 2.5f, false,  0.0, 0.0, R.drawable.vikings ));
@@ -65,7 +73,7 @@ public class TeamListActivity extends AppCompatActivity {
             teams.add(new Team(4, "Bears", "Chicago", "3334445555", 2.0f, false,  0.0, 0.0, R.drawable.bears ));
 
             FileIO.writeFile(FILENAME, this, createTeamArray(teams));
-        }
+        }*/
 
         // Initial the buttons
         Navbar.initListButton(this);

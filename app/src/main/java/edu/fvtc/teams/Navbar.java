@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.view.View;
 import android.widget.ImageButton;
 
-public class Navbar {
+public class Navbar  {
 
     public static void initSettingsButton(Activity activity)
     {
@@ -18,11 +18,13 @@ public class Navbar {
         ImageButton ibMap = activity.findViewById(R.id.imageButtonMap);
         setupListener(ibMap, activity, TeamMapActivity.class);
     }
+
     public static void initListButton(Activity activity)
     {
         ImageButton ibList = activity.findViewById(R.id.imageButtonList);
         setupListener(ibList, activity, TeamListActivity.class);
     }
+
 
     private static void setupListener(ImageButton imageButton,
                                       Activity fromActivity,
@@ -40,5 +42,7 @@ public class Navbar {
                 fromActivity.startActivity(intent);
             }
         });
+
+
     }
 }

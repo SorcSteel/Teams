@@ -53,7 +53,7 @@ public class TeamDataSource {
     {
         ArrayList<Team> teams = new ArrayList<Team>();
         Team team = null;
-
+        open();
         try{
             String query = "Select * from tblTeam where _id = " + id;
             Cursor cursor = database.rawQuery(query, null);
@@ -89,13 +89,14 @@ public class TeamDataSource {
             Log.d(TAG, "get: " + e.getMessage());
             e.printStackTrace();
         }
+        close();
         return team;
     }
     public ArrayList<Team> get()
     {
         ArrayList<Team> teams = new ArrayList<Team>();
         Log.d(TAG, "get: Start");
-
+        open();
         try{
             String query = "Select * from tblTeam";
             Cursor cursor = database.rawQuery(query, null);
@@ -135,20 +136,24 @@ public class TeamDataSource {
             Log.d(TAG, "get: " + e.getMessage());
             e.printStackTrace();
         }
+        close();
         return teams;
     }
 
     public int deleteAll()
     {
+        open();
+        int results = 0;
         try{
-            return database.delete("tblTeam", null, null);
+            results = database.delete("tblTeam", null, null);
         }
         catch(Exception e)
         {
             Log.d(TAG, "get: " + e.getMessage());
             e.printStackTrace();
         }
-        return 0;
+        close();
+        return results;
     }
 
     public int delete(Team team)
@@ -169,15 +174,18 @@ public class TeamDataSource {
 
     public int delete(int id)
     {
+        open();
+        int results = 0;
         try{
-            return database.delete("tblTeam", "_id = " + id, null);
+            results = database.delete("tblTeam", "_id = " + id, null);
         }
         catch(Exception e)
         {
             Log.d(TAG, "get: " + e.getMessage());
             e.printStackTrace();
         }
-        return 0;
+        close();
+        return results;
     }
 
     public int getNewId()
@@ -202,7 +210,7 @@ public class TeamDataSource {
     {
         Log.d(TAG, "update: Start" + team.toString());
         int rowsaffected = 0;
-
+        open();
         if(team.getId() < 1)
             return insert(team);
 
@@ -226,13 +234,14 @@ public class TeamDataSource {
             Log.d(TAG, "get: " + e.getMessage());
             e.printStackTrace();
         }
+        close();
         return rowsaffected;
     }
     public int insert(Team team)
     {
         Log.d(TAG, "insert: Start");
         int rowsaffected = 0;
-
+        open();
         try{
             ContentValues values = new ContentValues();
             values.put("name", team.getName());
@@ -251,6 +260,7 @@ public class TeamDataSource {
             Log.d(TAG, "get: " + e.getMessage());
             e.printStackTrace();
         }
+        close();
         return rowsaffected;
 
     }

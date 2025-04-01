@@ -150,9 +150,17 @@ public class Team implements Serializable {
         this.latitude = 0.0;
         this.longitude = 0.0;
     }
-
+    public void setData()
+    {
+        this.name = "name";
+        this.city = "city";
+        this.cellphone = "cellphone";
+        this.rating = 3.0f;
+        this.isfavorite = false;
+    }
     public Team()
     {
+        this.id = -1;
         this.latitude = 0.0;
         this.longitude = 0.0;
         this.rating = 0.0f;
