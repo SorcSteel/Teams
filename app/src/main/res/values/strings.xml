@@ -31,4 +31,5 @@
     <string name="normal">Normal</string>
     <string name="satellite">Satellite</string>
     <string name="wnw">WNW</string>
+    <string name="_100">100%</string>
 </resources>

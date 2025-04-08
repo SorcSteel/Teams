@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -116,12 +117,22 @@ public class  TeamAdapter extends RecyclerView.Adapter {
             }
         });
 
+        TeamViewHolder.getChkFavorite().setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                TeamViewHolder.getChkFavorite().setChecked(isChecked);
+                notifyDataSetChanged();
+            }
+        });
+
         if(isDeleting)
         {
             TeamViewHolder.getBtnDelete().setVisibility(View.VISIBLE);
         }
         else {
             TeamViewHolder.getBtnDelete().setVisibility(View.INVISIBLE);
+            TeamDataSource ds = new TeamDataSource(parentContext);
+            ds.update(teamData.get(position));
         }
 
     }
