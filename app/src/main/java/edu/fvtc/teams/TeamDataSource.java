@@ -92,13 +92,13 @@ public class TeamDataSource {
         close();
         return team;
     }
-    public ArrayList<Team> get()
+    public ArrayList<Team> get(String sortBy, String sortOrder)
     {
         ArrayList<Team> teams = new ArrayList<Team>();
         Log.d(TAG, "get: Start");
         open();
         try{
-            String query = "Select * from tblTeam";
+            String query = "Select * from tblTeam ORDER BY " + sortBy + " " + sortOrder;
             Cursor cursor = database.rawQuery(query, null);
 
             Team team;

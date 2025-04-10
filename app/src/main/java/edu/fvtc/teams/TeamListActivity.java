@@ -26,6 +26,7 @@ import java.util.ArrayList;
 
 public class TeamListActivity extends AppCompatActivity {
     public static final String TAG = "TeamListActivty";
+    public static final String TEAMSAPI = "https://fvtcdp.azurewebsites.net/api/team/";
     public static final String FILENAME = "teams.txt";
     RecyclerView teamList;
     TeamAdapter teamAdapter;
@@ -60,7 +61,11 @@ public class TeamListActivity extends AppCompatActivity {
             return insets;
         });
 
+        initDatabase();
+        readFromAPI();
+
         //teams = readFromTextFile(this);
+
         //Get battery level
         BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
             @Override
@@ -77,14 +82,9 @@ public class TeamListActivity extends AppCompatActivity {
         registerReceiver(broadcastReceiver, filter);
         Log.d(TAG, "onCreate: end");
 
-        TeamDataSource ds = new TeamDataSource(this);
-        teams = ds.get();
-        if(teams.size() == 0) {
-            ds.refreshData();
-            teams = ds.get();
-        }
 
         Log.d(TAG, "onCreate: ");
+
         /*if(teams.size() == 0)
         {
             teams.add(new Team(1, "Packers", "Green Bay", "9203551234", 4.5f, true,  0.0, 0.0, R.drawable.packers ));
@@ -104,6 +104,48 @@ public class TeamListActivity extends AppCompatActivity {
         initAddTeamButton();
 
         this.setTitle(getString(R.string.team_list));
+    }
+
+    private void readFromAPI() {
+        try {
+            Log.d(TAG, "readFromAPI: Start");
+
+            RestClient.execGetRequest(TEAMSAPI, this,
+                    new VolleyCallback() {
+                        @Override
+                        public void onSuccess(ArrayList<Team> result) {
+                            Log.d(TAG, "onSuccess: Successful");
+                            teams = result;
+                            RebindScreen();
+                        }
+                    });
+
+            Log.d(TAG, "readFromAPI: End");
+        }
+        catch (Exception e)
+        {
+            Log.d(TAG, "readFromAPI: " + e.getMessage());
+        }
+    }
+
+    private void initDatabase() {
+
+        // Get the settings for ordering
+        String sortOrder = getSharedPreferences("teamspreferences",
+                Context.MODE_PRIVATE)
+                .getString("sortorder", "ASC");
+
+        String sortBy = getSharedPreferences("teamspreferences",
+                Context.MODE_PRIVATE)
+                .getString("sortby", "name");
+
+        TeamDataSource ds = new TeamDataSource(this);
+        teams = ds.get(sortBy, sortOrder);
+
+        if(teams.size() == 0) {
+            ds.refreshData();
+            teams = ds.get(sortBy, sortOrder);
+        }
     }
 
     private void initDeleteSwitch() {
@@ -147,6 +189,11 @@ public class TeamListActivity extends AppCompatActivity {
     public void onResume()
     {
         super.onResume();
+        RebindScreen();
+    }
+
+    private void RebindScreen()
+    {
         Log.d(TAG, "onResume: Start");
 
         teamList = findViewById(R.id.rvTeams);
