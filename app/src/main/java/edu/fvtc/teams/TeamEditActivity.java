@@ -71,7 +71,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         }
         else {
             // Edit an existing team.
-            //team = teams.get(teamId - 1);
+            // team = teams.get(teamId - 1);
             team = ds.get(teamId);
         }
 
@@ -119,17 +119,43 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
                 if(teamId == -1)
                 {
                     // New Team
+
                     //team.setId(teams.size() + 1);
                     team.setId(ds.getNewId());
+
                     //teams.add(team);
                     ds.insert(team);
+
+                    RestClient.execPostRequest(team,
+                            TeamListActivity.TEAMSAPI + teamId,
+                            TeamEditActivity.this,
+                            new VolleyCallback() {
+                                @Override
+                                public void onSuccess(ArrayList<Team> result) {
+                                    team.setId(result.get(0).getId());
+                                    Log.d(TAG, "onSuccess: ");
+                                }
+                            });
                     Log.d(TAG, "onClick: New Team: "  + team.toString());
                 }
                 else{
                     // Update Team
+
                     //teams.set(teamId-1, team);
                     ds.update(team);
-                    Log.d(TAG, "onClick: Update" + team.toString());
+                    initTeam(teamId);
+
+                    RestClient.execPutRequest(team,
+                            TeamListActivity.TEAMSAPI + teamId,
+                            TeamEditActivity.this,
+                            new VolleyCallback() {
+                                @Override
+                                public void onSuccess(ArrayList<Team> result) {
+                                    team.setId(result.get(0).getId());
+                                    Log.d(TAG, "onSuccess: ");
+                                }
+                            });
+                    Log.d(TAG, "onClick: End with Update");
                 }
 
                 //FileIO.writeFile(TeamListActivity.FILENAME,
@@ -137,6 +163,31 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
                 //        TeamListActivity.createTeamArray(teams));
             }
         });
+    }
+
+    private void initTeam(int teamId) {
+        try
+        {
+            Log.d(TAG, "initTeam: Start " + teamId );
+
+            RestClient.execGetOneRequest(TeamListActivity.TEAMSAPI + teamId,
+                    this,
+                    new VolleyCallback() {
+                        @Override
+                        public void onSuccess(ArrayList<Team> result) {
+                            team = result.get(0);
+                            Log.d(TAG, "onSuccess: " + team.getName());
+                            TeamEditActivity.this.setTitle(team.getName());
+                            RebindScreen();
+                        }
+                    });
+
+            Log.d(TAG, "initTeam: End");
+        }
+        catch (Exception e)
+        {
+            Log.d(TAG, "initTeam: " + e.getMessage());
+        }
     }
 
     private void initTextChanged(int controlId)
@@ -186,8 +237,6 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         editCity.setText(team.getCity());
         editCellPhone.setText(team.getCellphone());
         txtRating.setText(String.valueOf(team.getRating()));
-
-
 
     }
 

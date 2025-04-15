@@ -2,6 +2,9 @@ package edu.fvtc.teams;
 
 import android.util.Log;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.Serializable;
 
 public class Team implements Serializable {
@@ -182,5 +185,24 @@ public class Team implements Serializable {
                 break;
         }
         Log.d(TAG, "setControlText: " + value);
+    }
+
+    public JSONObject toJSON() {
+        JSONObject item = new JSONObject();
+
+        try {
+            item.put("id", id);
+            item.put("name", name);
+            item.put("city", city);
+            item.put("cellNumber", cellphone);
+            item.put("latitude", latitude);
+            item.put("longitude", longitude);
+            item.put("rating", rating);
+            item.put("isfavorite", isfavorite);
+            return item;
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }

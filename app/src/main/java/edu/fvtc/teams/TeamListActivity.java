@@ -61,6 +61,7 @@ public class TeamListActivity extends AppCompatActivity {
             return insets;
         });
 
+        teams = new ArrayList<Team>();
         initDatabase();
         readFromAPI();
 
@@ -81,6 +82,7 @@ public class TeamListActivity extends AppCompatActivity {
         IntentFilter filter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
         registerReceiver(broadcastReceiver, filter);
         Log.d(TAG, "onCreate: end");
+
 
 
         Log.d(TAG, "onCreate: ");
