@@ -67,7 +67,7 @@ public class TeamDataSource {
                 team.setId(cursor.getInt(0));
                 team.setName(cursor.getString(1));
                 team.setCity(cursor.getString(2));
-                team.setImgId(cursor.getInt(3));
+                //team.setImgId(cursor.getInt(3));
 
                 Boolean fav = (cursor.getInt(4) == 1);
                 team.setIsFavorite(fav);
@@ -110,7 +110,7 @@ public class TeamDataSource {
                 team.setId(cursor.getInt(0));
                 team.setName(cursor.getString(1));
                 team.setCity(cursor.getString(2));
-                team.setImgId(cursor.getInt(3));
+                //team.setImgId(cursor.getInt(3));
 
                 Boolean fav = (cursor.getInt(4) == 1);
                 team.setIsFavorite(fav);
@@ -121,8 +121,8 @@ public class TeamDataSource {
                 team.setLatitude(cursor.getDouble(7));
                 team.setLongitude(cursor.getDouble(8));
 
-                if(team.getImgId() == 0)
-                    team.setImgId(R.drawable.photoicon);
+                //if(team.getImgId() == 0)
+                //    team.setImgId(R.drawable.photoicon);
 
                 teams.add(team);
                 Log.d(TAG, "get: " + team.toString());
@@ -218,7 +218,7 @@ public class TeamDataSource {
             ContentValues values = new ContentValues();
             values.put("name", team.getName());
             values.put("city", team.getCity());
-            values.put("imgId", team.getImgId());
+            //values.put("imgId", team.getImgId());
             values.put("isFavorite", team.getIsFavorite());
             values.put("rating", team.getRating());
             values.put("phone", team.getCellphone());
@@ -246,7 +246,7 @@ public class TeamDataSource {
             ContentValues values = new ContentValues();
             values.put("name", team.getName());
             values.put("city", team.getCity());
-            values.put("imgId", team.getImgId());
+            //values.put("imgId", team.getImgId());
             values.put("isFavorite", team.getIsFavorite());
             values.put("rating", team.getRating());
             values.put("phone", team.getCellphone());

@@ -23,7 +23,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="32dp"
+            android:layout_marginRight="32dp"
             android:layout_weight="1"
+            android:checked="false"
             android:text="@string/toggleButton"/>
         <Button
             android:id="@+id/btnSave"
@@ -71,6 +73,20 @@
                 app:layout_constraintTop_toBottomOf="@id/txtName"
                 app:layout_constraintStart_toStartOf="parent"/>
 
+            <ImageButton
+                android:id="@+id/imgTeamPhoto"
+                android:layout_width="@dimen/photo_sm"
+                android:layout_height="@dimen/photo_sm"
+                android:layout_margin="@dimen/eight"
+                android:layout_marginEnd="@dimen/eight"
+                android:contentDescription="@string/team_image"
+                android:maxWidth="@dimen/photo_sm"
+                android:minWidth="@dimen/minmax"
+                android:minHeight="@dimen/minmax"
+                android:scaleType="fitCenter"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/photoicon" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -151,8 +167,8 @@
                     android:id="@+id/btnRating"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
-                    android:text="@string/rate"
-                    app:layout_constraintEnd_toEndOf="parent">
+                    android:layout_marginRight="8dp"
+                    android:text="@string/rate">
                 </Button>
 
             </androidx.appcompat.widget.LinearLayoutCompat>

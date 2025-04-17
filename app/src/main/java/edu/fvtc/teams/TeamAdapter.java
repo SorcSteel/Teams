@@ -1,6 +1,7 @@
 package edu.fvtc.teams;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.text.Layout;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -96,17 +97,26 @@ public class  TeamAdapter extends RecyclerView.Adapter {
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        Log.d(TAG, "onBindViewHolder: " + teamData.get(position));
+        Team team = teamData.get(position);
+
+        Log.d(TAG, "onBindViewHolder: " + team);
         TeamViewHolder TeamViewHolder = (TeamViewHolder) holder;
 
-        Log.d(TAG, "onBindViewHolder: " + teamData.get(position).getName());
-        TeamViewHolder.getTvName().setText(teamData.get(position).getName());
+        Log.d(TAG, "onBindViewHolder: " + team.getName());
+        TeamViewHolder.getTvName().setText(team.getName());
 
-        TeamViewHolder.getTvCity().setText(teamData.get(position).getCity());
-        //TeamViewHolder.getTvIsFavorite().setText(String.valueOf(teamData.get(position).getIsFavorite()));
-        TeamViewHolder.getImageButtonPhoto().setImageResource(teamData.get(position).getImgId());
-        TeamViewHolder.getChkFavorite().setChecked(teamData.get(position).getIsFavorite());
-        Log.d(TAG, "onBindViewHolder: " + teamData.get(position));
+        TeamViewHolder.getTvCity().setText(team.getCity());
+        TeamViewHolder.getChkFavorite().setChecked(team.getIsFavorite());
+        Log.d(TAG, "onBindViewHolder: " + team);
+
+        Bitmap teamPhoto = team.getPhoto();
+        if(teamPhoto != null)
+        {
+            TeamViewHolder.getImageButtonPhoto().setImageBitmap(teamPhoto);
+        }
+        else {
+            TeamViewHolder.getImageButtonPhoto().setImageResource(R.drawable.photoicon);
+        }
 
         // Set up the click listener on the delete button.
         TeamViewHolder.getBtnDelete().setOnClickListener(new View.OnClickListener() {
@@ -131,25 +141,35 @@ public class  TeamAdapter extends RecyclerView.Adapter {
         }
         else {
             TeamViewHolder.getBtnDelete().setVisibility(View.INVISIBLE);
-            TeamDataSource ds = new TeamDataSource(parentContext);
-            ds.update(teamData.get(position));
+            //TeamDataSource ds = new TeamDataSource(parentContext);
+            //ds.update(teamData.get(position));
+
+
         }
 
     }
 
     private void deleteItem(int position) {
         Log.d(TAG, "deleteItem: " + position);
+        Team team = teamData.get(position);
 
         //FileIO.writeFile(TeamListActivity.FILENAME,
         //        (AppCompatActivity) parentContext,
         //        TeamListActivity.createTeamArray(teamData));
 
         TeamDataSource ds = new TeamDataSource(parentContext);
-        ds.delete(teamData.get(position));
-        teamData.remove(position);
 
-        // Refresh the screen.
-        notifyDataSetChanged();
+        RestClient.execDeleteRequest(team,
+                TeamListActivity.TEAMSAPI + team.getId(),
+                this.parentContext,
+                new VolleyCallback() {
+                    @Override
+                    public <T> void onSuccess(ArrayList<T> result) {
+                        teamData.remove(team);
+                        notifyDataSetChanged();
+                    }
+                }, Team.class);
+
     }
 
     @Override

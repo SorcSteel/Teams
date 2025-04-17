@@ -115,12 +115,13 @@ public class TeamListActivity extends AppCompatActivity {
             RestClient.execGetRequest(TEAMSAPI, this,
                     new VolleyCallback() {
                         @Override
-                        public void onSuccess(ArrayList<Team> result) {
+                        public <T> void onSuccess(ArrayList<T> result) {
                             Log.d(TAG, "onSuccess: Successful");
-                            teams = result;
+                            teams = (ArrayList<Team>) result;
                             RebindScreen();
                         }
-                    });
+                    },
+                    Team.class);
 
             Log.d(TAG, "readFromAPI: End");
         }

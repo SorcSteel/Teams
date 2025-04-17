@@ -1,5 +1,8 @@
 package edu.fvtc.teams;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Base64;
 import android.util.Log;
 
 import org.json.JSONException;
@@ -100,6 +103,7 @@ public class Team implements Serializable {
         this.isfavorite = isfavorite;
     }
 
+    /*
     public int getImgId() {
         return imgId;
     }
@@ -107,7 +111,16 @@ public class Team implements Serializable {
     public void setImgId(int imgId) {
         this.imgId = imgId;
     }
+    */
 
+    public Bitmap getPhoto(){
+        return photo;
+    }
+
+    private void setPhoto(Bitmap photo) {
+        this.photo = photo;
+    }
+    private Bitmap photo;
 
     public Double getLongitude() {
         return longitude;
@@ -152,6 +165,33 @@ public class Team implements Serializable {
         this.imgId = imgId;
         this.latitude = 0.0;
         this.longitude = 0.0;
+    }
+    public Team(JSONObject item) {
+        try {
+            this.setId(item.getInt("id"));
+            this.setName(item.getString("name"));
+            this.setCity(item.getString("city"));
+            this.setCellphone(item.getString("cellNumber"));
+            this.setRating((float)item.getDouble("rating"));
+            this.setIsFavorite(item.getBoolean("isFavorite"));
+            this.setLatitude(item.getDouble("latitude"));
+            this.setLongitude(item.getDouble("longitude"));
+            
+            String jsonPhoto = item.getString("photo");
+            if(jsonPhoto != null)
+            {
+                Log.d(TAG, "Team: Process Photo");
+                byte[] bytePhoto = null;
+                bytePhoto = Base64.decode(jsonPhoto, Base64.DEFAULT);
+                Bitmap bmp = BitmapFactory.decodeByteArray(bytePhoto, 0, bytePhoto.length);
+                setPhoto(bmp);
+            }
+
+
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
     }
     public void setData()
     {

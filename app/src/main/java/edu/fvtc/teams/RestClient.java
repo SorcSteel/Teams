@@ -20,13 +20,14 @@ import java.util.ArrayList;
 public class RestClient {
     public static final String TAG = "RestClient";
 
-    public static void execGetRequest(String url,
+    public static <T> void execGetRequest(String url,
                                       Context context,
-                                      VolleyCallback volleyCallback)
+                                      VolleyCallback volleyCallback,
+                                      Class<T> entityType)
     {
         Log.d(TAG, "execGetRequest: Start");
         RequestQueue requestQueue = Volley.newRequestQueue(context);
-        ArrayList<Team> teams = new ArrayList<Team>();
+        ArrayList<T> teams = new ArrayList<T>();
         Log.d(TAG, "execGetRequest: " + url);
 
         try
@@ -41,15 +42,9 @@ public class RestClient {
                                 JSONArray items = new JSONArray(response);
                                 for (int i = 0; i < items.length(); i++) {
                                     JSONObject object = items.getJSONObject(i);
-                                    Team team = new Team();
-                                    team.setId(object.getInt("id"));
-                                    team.setName(object.getString("name"));
-                                    team.setCity(object.getString("city"));
-                                    team.setCellphone(object.getString("cellNumber"));
-                                    team.setIsFavorite(object.getBoolean("isFavorite"));
-                                    team.setRating((float) object.getDouble("rating"));
-                                    team.setLatitude(object.getDouble("latitude"));
-                                    team.setLongitude(object.getDouble("longitude"));
+                                    //Team team = new Team(object);
+                                    T team = entityType.getDeclaredConstructor(JSONObject.class).newInstance(object);
+                                    Log.d(TAG, "onResponse: ");
                                     teams.add(team);
                                 }
                             } catch (Exception e) {
@@ -74,9 +69,10 @@ public class RestClient {
             throw new RuntimeException(e);
         }
     }
-    public static void execGetOneRequest(String url,
+    public static <T> void execGetOneRequest(String url,
                                        Context context,
-                                       VolleyCallback volleyCallback)
+                                       VolleyCallback volleyCallback,
+                                       Class<T> entityType)
     {
         Log.d(TAG, "execGetOneRequest: Start");
         RequestQueue requestQueue = Volley.newRequestQueue(context);
@@ -95,16 +91,8 @@ public class RestClient {
                                 //JSONArray items = new JSONArray(response);
                                 //for (int i = 0; i < items.length(); i++) {
                                     JSONObject object = new JSONObject(response);
-                                    Team team = new Team();
-                                    team.setId(object.getInt("id"));
-                                    team.setName(object.getString("name"));
-                                    team.setCity(object.getString("city"));
-                                    team.setCellphone(object.getString("cellNumber"));
-                                    team.setIsFavorite(object.getBoolean("isFavorite"));
-                                    team.setRating((float) object.getDouble("rating"));
-                                    team.setLatitude(object.getDouble("latitude"));
-                                    team.setLongitude(object.getDouble("longitude"));
-                                    teams.add(team);
+                                    T team = entityType.getDeclaredConstructor(JSONObject.class).newInstance(object);
+                                    teams.add((Team) team);
                                 //}
                             } catch (Exception e) {
                                 Log.d(TAG, "execGetRequest: " + e.getMessage());
@@ -128,28 +116,30 @@ public class RestClient {
             throw new RuntimeException(e);
         }
     }
-    public static void execDeleteRequest(Team team,
+    public static <T> void execDeleteRequest(T entity,
                                        String url,
                                        Context context,
-                                       VolleyCallback volleyCallback)
+                                       VolleyCallback volleyCallback,
+                                       Class<T> entityType)
     {
         try
         {
-            executeRequest(team, url, context, volleyCallback, Request.Method.DELETE);
+            executeRequest(entity, url, context, volleyCallback, Request.Method.DELETE, entityType);
         }
         catch (Exception e)
         {
             throw e;
         }
     }
-    public static void execPutRequest(Team team,
+    public static <T> void execPutRequest(T entity,
                                         String url,
                                         Context context,
-                                        VolleyCallback volleyCallback)
+                                        VolleyCallback volleyCallback,
+                                        Class<T> entityType)
     {
         try
         {
-            executeRequest(team, url, context, volleyCallback, Request.Method.PUT);
+            executeRequest(entity, url, context, volleyCallback, Request.Method.PUT, entityType);
         }
         catch (Exception e)
         {
@@ -157,31 +147,33 @@ public class RestClient {
         }
     }
 
-    public static void execPostRequest(Team team,
+    public static <T> void execPostRequest(T entity,
                                        String url,
                                        Context context,
-                                       VolleyCallback volleyCallback)
+                                       VolleyCallback volleyCallback,
+                                       Class<T> entityType)
     {
         try
         {
-            executeRequest(team, url, context, volleyCallback, Request.Method.POST);
+            executeRequest(entity, url, context, volleyCallback, Request.Method.POST, entityType);
         }
         catch (Exception e)
         {
             throw e;
         }
     }
-    public static void executeRequest(Team team,
+    public static <T> void executeRequest(T entity,
                                       String url,
                                       Context context,
                                       VolleyCallback volleyCallback,
-                                      int method)
+                                      int method,
+                                      Class<T> entityType)
     {
         Log.d(TAG, "executeRequest: Start: " + method + ":" + url);
         try
         {
             RequestQueue requestQueue = Volley.newRequestQueue(context);
-            JSONObject item = team.toJSON();
+            JSONObject item = ((Team)entity).toJSON();
             Log.d(TAG, "executeRequest: " + item.toString());
 
             item.put("photo", null);

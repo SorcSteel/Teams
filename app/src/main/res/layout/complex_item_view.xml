@@ -43,8 +43,8 @@
 
     <ImageButton
         android:id="@+id/imgPhoto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="@dimen/photo_sm"
+        android:layout_height="@dimen/photo_sm"
         android:layout_margin="@dimen/eight"
         android:layout_marginEnd="@dimen/eight"
         android:contentDescription="@string/team_image"
