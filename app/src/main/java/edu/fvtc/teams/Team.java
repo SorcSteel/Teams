@@ -8,6 +8,7 @@ import android.util.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.Serializable;
 
 public class Team implements Serializable {
@@ -18,9 +19,10 @@ public class Team implements Serializable {
     private String cellphone;
     private float rating;
     private boolean isfavorite;
-    private int imgId;
     private Double latitude;
     private Double longitude;
+
+    private String photoJson;
 
     public Double getLatitude() {
         return latitude;
@@ -35,7 +37,6 @@ public class Team implements Serializable {
                 ", cellphone: " + cellphone +
                 ", rating: " + rating +
                 ", isfavorite: " + isfavorite +
-                ", imgid: " + imgId +
                 ", latitude: " + latitude +
                 ", longitude: " + longitude;
     }
@@ -48,8 +49,7 @@ public class Team implements Serializable {
                 rating + "|" +
                 isfavorite + "|" +
                 latitude + "|" +
-                longitude + "|" +
-                imgId;
+                longitude;
     }
     public void setLatitude(Double latitude) {
         this.latitude = latitude;
@@ -117,8 +117,17 @@ public class Team implements Serializable {
         return photo;
     }
 
-    private void setPhoto(Bitmap photo) {
+    public void setPhoto(Bitmap photo) {
         this.photo = photo;
+
+        if (photo != null)
+        {
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            Bitmap bitmap = Bitmap.createScaledBitmap(photo, photo.getWidth(), photo.getHeight(), false);
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
+            byte[] imageBytes = baos.toByteArray();
+            photoJson = Base64.encodeToString(imageBytes, Base64.NO_WRAP);
+        }
     }
     private Bitmap photo;
 
@@ -137,15 +146,13 @@ public class Team implements Serializable {
                 float rating,
                 boolean isfavorite,
                 Double latitude,
-                Double longitude,
-                int imgId) {
+                Double longitude) {
         this.id = id;
         this.name = name;
         this.city = city;
         this.cellphone = cellphone;
         this.rating = rating;
         this.isfavorite = isfavorite;
-        this.imgId = imgId;
         this.latitude = latitude;
         this.longitude = longitude;
     }
@@ -154,15 +161,13 @@ public class Team implements Serializable {
                  String city,
                  String cellphone,
                  float rating,
-                 boolean isfavorite,
-                 int imgId) {
+                 boolean isfavorite) {
         this.id = id;
         this.name = name;
         this.city = city;
         this.cellphone = cellphone;
         this.rating = rating;
         this.isfavorite = isfavorite;
-        this.imgId = imgId;
         this.latitude = 0.0;
         this.longitude = 0.0;
     }
@@ -207,7 +212,7 @@ public class Team implements Serializable {
         this.latitude = 0.0;
         this.longitude = 0.0;
         this.rating = 0.0f;
-        this.imgId = R.drawable.photoicon;
+        //this.photo = R.drawable.photoicon;
     }
 
     public void setControlText(int controlId, String value)

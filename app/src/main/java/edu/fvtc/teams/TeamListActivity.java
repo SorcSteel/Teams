@@ -227,8 +227,7 @@ public class TeamListActivity extends AppCompatActivity {
                     Float.parseFloat(data[4]),
                     Boolean.parseBoolean(data[5]),
                     Double.parseDouble(data[6]),
-                    Double.parseDouble(data[7]),
-                    Integer.parseInt(data[8]))
+                    Double.parseDouble(data[7]))
             );
         }
         Log.d(TAG, "readFromTextFile: " + teams.size());

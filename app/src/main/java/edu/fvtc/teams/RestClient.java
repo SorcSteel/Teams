@@ -10,6 +10,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
+import com.google.gson.Gson;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -27,7 +28,7 @@ public class RestClient {
     {
         Log.d(TAG, "execGetRequest: Start");
         RequestQueue requestQueue = Volley.newRequestQueue(context);
-        ArrayList<T> teams = new ArrayList<T>();
+        ArrayList<T> entities = new ArrayList<T>();
         Log.d(TAG, "execGetRequest: " + url);
 
         try
@@ -43,15 +44,15 @@ public class RestClient {
                                 for (int i = 0; i < items.length(); i++) {
                                     JSONObject object = items.getJSONObject(i);
                                     //Team team = new Team(object);
-                                    T team = entityType.getDeclaredConstructor(JSONObject.class).newInstance(object);
+                                    T entity = entityType.getDeclaredConstructor(JSONObject.class).newInstance(object);
                                     Log.d(TAG, "onResponse: ");
-                                    teams.add(team);
+                                    entities.add(entity);
                                 }
                             } catch (Exception e) {
                                 Log.d(TAG, "execGetRequest: " + e.getMessage());
                                 throw new RuntimeException(e);
                             }
-                            volleyCallback.onSuccess(teams);
+                            volleyCallback.onSuccess(entities);
                         }
                     },
                     new Response.ErrorListener() {
@@ -76,7 +77,7 @@ public class RestClient {
     {
         Log.d(TAG, "execGetOneRequest: Start");
         RequestQueue requestQueue = Volley.newRequestQueue(context);
-        ArrayList<Team> teams = new ArrayList<Team>();
+        ArrayList<T> entities = new ArrayList<T>();
         Log.d(TAG, "execGetOneRequest: " + url);
 
         try
@@ -91,14 +92,14 @@ public class RestClient {
                                 //JSONArray items = new JSONArray(response);
                                 //for (int i = 0; i < items.length(); i++) {
                                     JSONObject object = new JSONObject(response);
-                                    T team = entityType.getDeclaredConstructor(JSONObject.class).newInstance(object);
-                                    teams.add((Team) team);
+                                    T entity = entityType.getDeclaredConstructor(JSONObject.class).newInstance(object);
+                                    entities.add( entity);
                                 //}
                             } catch (Exception e) {
                                 Log.d(TAG, "execGetRequest: " + e.getMessage());
                                 throw new RuntimeException(e);
                             }
-                            volleyCallback.onSuccess(teams);
+                            volleyCallback.onSuccess(entities);
                         }
                     },
                     new Response.ErrorListener() {
@@ -169,14 +170,20 @@ public class RestClient {
                                       int method,
                                       Class<T> entityType)
     {
+        Log.d(TAG, "executeRequest: Start : " + method + " : " + url);
+        ArrayList<T> entities = new ArrayList<T>();
+
         Log.d(TAG, "executeRequest: Start: " + method + ":" + url);
         try
         {
             RequestQueue requestQueue = Volley.newRequestQueue(context);
-            JSONObject item = ((Team)entity).toJSON();
+
+            Gson gson = new Gson();
+            JSONObject item = new JSONObject(gson.toJson(entities));
             Log.d(TAG, "executeRequest: " + item.toString());
 
             item.put("photo", null);
+            item.put("photo", item.get("photoJson"));
 
             final String requestBody = item.toString();
             Log.d(TAG, "executeRequest: requestBody: " + requestBody);
@@ -187,7 +194,9 @@ public class RestClient {
                     new Response.Listener<JSONObject>() {
                         @Override
                         public void onResponse(JSONObject response) {
-
+                            Log.d(TAG, "onResponse: " + response);
+                            entities.add(entity);
+                            volleyCallback.onSuccess(entities);
                         }
                     }, new Response.ErrorListener() {
                 @Override

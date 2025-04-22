@@ -36,10 +36,10 @@ public class TeamDataSource {
     public void refreshData() {
         Log.d(TAG, "refreshData: ");
         ArrayList<Team> teams = new ArrayList<Team>();
-        teams.add(new Team(1, "Packers", "Green Bay", "9203551234", 4.5f, true,  0.0, 0.0, R.drawable.packers ));
-        teams.add(new Team(2, "Vikings", "Minneapolis", "1112223333", 2.5f, false,  0.0, 0.0, R.drawable.vikings ));
-        teams.add(new Team(3, "Lions", "Detroit", "2223334444", 1.3f, true,  0.0, 0.0, R.drawable.lions ));
-        teams.add(new Team(4, "Bears", "Chicago", "3334445555", 2.0f, false,  0.0, 0.0, R.drawable.bears ));
+        //teams.add(new Team(1, "Packers", "Green Bay", "9203551234", 4.5f, true,  0.0, 0.0, R.drawable.packers ));
+        //teams.add(new Team(2, "Vikings", "Minneapolis", "1112223333", 2.5f, false,  0.0, 0.0, R.drawable.vikings ));
+        //teams.add(new Team(3, "Lions", "Detroit", "2223334444", 1.3f, true,  0.0, 0.0, R.drawable.lions ));
+        //teams.add(new Team(4, "Bears", "Chicago", "3334445555", 2.0f, false,  0.0, 0.0, R.drawable.bears ));
 
         int results = 0;
         for(Team team: teams)

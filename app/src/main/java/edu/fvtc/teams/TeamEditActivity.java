@@ -1,6 +1,13 @@
 package edu.fvtc.teams;
 
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -13,16 +20,27 @@ import android.widget.TextView;
 import android.widget.ToggleButton;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentManager;
 
+import com.google.android.material.snackbar.Snackbar;
+
 import java.util.ArrayList;
 
 public class TeamEditActivity extends AppCompatActivity implements RaterDialog.SaveRatingListener {
     public static final String TAG = "TeamEditActivity";
+    final int PERMISSION_REQUEST_CAMERA = 103;
+    final int PERMISSION_REQUEST_PHONE = 102;
+    final int CAMERA_REQUEST = 1888;
     Team team;
     //ArrayList<Team> teams;
     int teamId;
@@ -45,6 +63,8 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         this.setTitle("Team Id: " + extras.getInt("teamid"));
         teamId = extras.getInt("teamid");
 
+        initImageButton();
+        initCallFunction();
         initRatingButton();
         initSaveButton();
         initTextChanged(R.id.etName);
@@ -75,6 +95,113 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         //RebindScreen();
         setForEditing(false);
         loading = false;
+    }
+    private void initImageButton() {
+        ImageButton ib = findViewById(R.id.imgTeamPhoto);
+        ib.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (Build.VERSION.SDK_INT >= 23) {
+                    if (ContextCompat.checkSelfPermission(TeamEditActivity.this, android.Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                        if (ActivityCompat.shouldShowRequestPermissionRationale(TeamEditActivity.this, android.Manifest.permission.CAMERA)) {
+                            Snackbar.make(findViewById(R.id.main), "The app needs permission to take pictures.", Snackbar.LENGTH_INDEFINITE).setAction("Ok", new View.OnClickListener() {
+                                        @Override
+                                        public void onClick(View view) {
+
+                                            ActivityCompat.requestPermissions(TeamEditActivity.this, new String[]{ android.Manifest.permission.CAMERA}, PERMISSION_REQUEST_CAMERA);
+                                        }
+                                    })
+                                    .show();
+                        } else {
+                            ActivityCompat.requestPermissions(TeamEditActivity.this, new String[]{android.Manifest.permission.CAMERA}, PERMISSION_REQUEST_CAMERA);
+                        }
+                    }
+                    else {
+                        takePhoto();
+                    }
+                } else {
+                    takePhoto();
+                }
+            }
+        });
+    }
+
+    public void takePhoto() {
+        Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        someActivityResultLauncher.launch(cameraIntent);
+    }
+    ActivityResultLauncher<Intent> someActivityResultLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            new ActivityResultCallback<ActivityResult>() {
+                @Override
+                public void onActivityResult(ActivityResult result) {
+                    Log.d(TAG, "onActivityResult: ");
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        // There are no request codes
+                        Log.d(TAG, "onActivityResult: set bitmap");
+                        Bitmap photo = (Bitmap) result.getData().getExtras().get("data");
+                        Bitmap scaledPhoto = Bitmap.createScaledBitmap(photo,144,144,true);
+                        ImageButton imageContact = (ImageButton) findViewById(R.id.imgTeamPhoto);
+                        imageContact.setImageBitmap(scaledPhoto);
+                        team.setPhoto(scaledPhoto);
+                        Log.d(TAG, "onActivityResult: Set Bitmap");
+
+                    }
+                }
+            });private void initCallFunction() {
+        EditText editPhone = (EditText) findViewById(R.id.editCell);
+        editPhone.setOnLongClickListener(new View.OnLongClickListener() {
+
+            @Override
+            public boolean onLongClick(View arg0) {
+                checkPhonePermission(team.getCellphone());
+                return false;
+            }
+        });
+
+        EditText editCell = (EditText) findViewById(R.id.editCell);
+        editCell.setOnLongClickListener(new View.OnLongClickListener() {
+
+            @Override
+            public boolean onLongClick(View arg0) {
+                checkPhonePermission(team.getCellphone());
+                return false;
+            }
+        });
+    }
+
+    private void checkPhonePermission(String phoneNumber) {
+        if (Build.VERSION.SDK_INT >= 23) {
+            if (ContextCompat.checkSelfPermission(TeamEditActivity.this, android.Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+
+                if (ActivityCompat.shouldShowRequestPermissionRationale(TeamEditActivity.this, android.Manifest.permission.CALL_PHONE)) {
+
+                    Snackbar.make(findViewById(R.id.main), "MyContactList requires this permission to place a call from the app.", Snackbar.LENGTH_INDEFINITE).setAction("OK", new View.OnClickListener() {
+                                @Override
+                                public void onClick(View view) {
+                                    ActivityCompat.requestPermissions(TeamEditActivity.this, new String[]{android.Manifest.permission.CALL_PHONE },PERMISSION_REQUEST_PHONE);
+                                }
+                            })
+                            .show();
+                } else {
+                    ActivityCompat.requestPermissions(TeamEditActivity.this, new String[]{android.Manifest.permission.CALL_PHONE},PERMISSION_REQUEST_PHONE);
+                }
+            } else {
+                callContact(phoneNumber);
+            }
+        } else {
+            callContact(phoneNumber);
+        }
+    }
+
+    private void callContact(String phoneNumber) {
+        Intent intent = new Intent(Intent.ACTION_CALL);
+        intent.setData(Uri.parse("tel:" + phoneNumber));
+        if ( Build.VERSION.SDK_INT >= 23 && ContextCompat.checkSelfPermission(getBaseContext(), android.Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+            return  ;
+        }
+        else {
+            startActivity(intent);
+        }
     }
 
     private void initTeam(int teamId) {
@@ -123,6 +250,10 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         editCity.setEnabled(checked);
         editCellPhone.setEnabled(checked);
         btnRating.setEnabled(checked);
+
+
+        ImageButton picture = findViewById(R.id.imgTeamPhoto);
+        picture.setEnabled(checked);
 
         if(checked)
             editName.requestFocus();

@@ -75,8 +75,8 @@
 
             <ImageButton
                 android:id="@+id/imgTeamPhoto"
-                android:layout_width="@dimen/photo_sm"
-                android:layout_height="@dimen/photo_sm"
+                android:layout_width="@dimen/photo_med"
+                android:layout_height="@dimen/photo_med"
                 android:layout_margin="@dimen/eight"
                 android:layout_marginEnd="@dimen/eight"
                 android:contentDescription="@string/team_image"
