@@ -32,4 +32,17 @@
     <string name="satellite">Satellite</string>
     <string name="wnw">WNW</string>
     <string name="_100">100%</string>
+    <string name="address">Address:</string>
+    <string name="_150_n_campbell_rd">150 N Campbell Rd</string>
+    <string name="enter_street_address">Enter Street Address</string>
+    <string name="oshkosh">Oshkosh</string>
+    <string name="wi">WI</string>
+    <string name="state">State</string>
+    <string name="_54902">54902</string>
+    <string name="zipcode">Zipcode</string>
+    <string name="get_coordinates">Get Coordinates</string>
+    <string name="latitude">Latitude:</string>
+    <string name="longitude">Longitude:</string>
+    <string name="accuracy">Accuracy:</string>
+    <string name="none">None</string>
 </resources>
