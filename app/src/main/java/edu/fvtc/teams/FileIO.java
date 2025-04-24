@@ -53,7 +53,7 @@ public class FileIO {
                         team.setId(id);
                         team.setName(name);
                         team.setCity(city);
-                        team.setCellphone(cellphone);
+                        team.setcellNumber(cellphone);
                         teams.add(team);
                         Log.d(TAG, "ReadFromXMLFile: " + team.toString());
                     }
@@ -95,7 +95,7 @@ public class FileIO {
                 serializer.attribute("", "id", String.valueOf(team.getId()));
                 serializer.attribute("", "name", String.valueOf(team.getName()));
                 serializer.attribute("", "city", String.valueOf(team.getCity()));
-                serializer.attribute("", "cellphone", String.valueOf(team.getCellphone()));
+                serializer.attribute("", "cellphone", String.valueOf(team.getcellNumber()));
                 serializer.endTag("", "team");
                 Log.d(TAG, "WriteXMLFile: " + team.toString());
             }

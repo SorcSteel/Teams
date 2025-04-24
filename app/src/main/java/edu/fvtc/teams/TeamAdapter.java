@@ -26,7 +26,7 @@ public class  TeamAdapter extends RecyclerView.Adapter {
     public static final String TAG = "TeamAdapter";
 
     private boolean isDeleting;
-    public void setDelete(boolean b) { isDeleting = b; }
+    public void setDelete(boolean b) { isDeleting = b;}
 
     private Context parentContext;
 
@@ -59,6 +59,7 @@ public class  TeamAdapter extends RecyclerView.Adapter {
         {
             return tvLastName;
         }
+
         public Button getBtnDelete()
         {
             return btnDelete;
@@ -97,9 +98,9 @@ public class  TeamAdapter extends RecyclerView.Adapter {
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+        Log.d(TAG, "onBindViewHolder: " + teamData.get(position));
         Team team = teamData.get(position);
 
-        Log.d(TAG, "onBindViewHolder: " + team);
         TeamViewHolder TeamViewHolder = (TeamViewHolder) holder;
 
         Log.d(TAG, "onBindViewHolder: " + team.getName());
@@ -117,6 +118,7 @@ public class  TeamAdapter extends RecyclerView.Adapter {
         else {
             TeamViewHolder.getImageButtonPhoto().setImageResource(R.drawable.photoicon);
         }
+
 
         // Set up the click listener on the delete button.
         TeamViewHolder.getBtnDelete().setOnClickListener(new View.OnClickListener() {
@@ -141,25 +143,18 @@ public class  TeamAdapter extends RecyclerView.Adapter {
         }
         else {
             TeamViewHolder.getBtnDelete().setVisibility(View.INVISIBLE);
-            //TeamDataSource ds = new TeamDataSource(parentContext);
-            //ds.update(teamData.get(position));
-
-
         }
 
     }
 
     private void deleteItem(int position) {
+
         Log.d(TAG, "deleteItem: " + position);
         Team team = teamData.get(position);
 
-        //FileIO.writeFile(TeamListActivity.FILENAME,
-        //        (AppCompatActivity) parentContext,
-        //        TeamListActivity.createTeamArray(teamData));
-
         TeamDataSource ds = new TeamDataSource(parentContext);
 
-        RestClient.execDeleteRequest(team,
+        RestClient.execDeleteRequest(teamData.get(position),
                 TeamListActivity.TEAMSAPI + team.getId(),
                 this.parentContext,
                 new VolleyCallback() {
@@ -167,6 +162,7 @@ public class  TeamAdapter extends RecyclerView.Adapter {
                     public <T> void onSuccess(ArrayList<T> result) {
                         teamData.remove(team);
                         notifyDataSetChanged();
+                        Log.d(TAG, "onSuccess: Delete: " + team.getName());
                     }
                 }, Team.class);
 

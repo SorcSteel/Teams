@@ -73,7 +73,7 @@ public class TeamDataSource {
                 team.setIsFavorite(fav);
 
                 team.setRating(cursor.getFloat(5));
-                team.setCellphone(cursor.getString(6));
+                team.setcellNumber(cursor.getString(6));
 
                 team.setLatitude(cursor.getDouble(7));
                 team.setLongitude(cursor.getDouble(8));
@@ -116,7 +116,7 @@ public class TeamDataSource {
                 team.setIsFavorite(fav);
 
                 team.setRating(cursor.getFloat(5));
-                team.setCellphone(cursor.getString(6));
+                team.setcellNumber(cursor.getString(6));
 
                 team.setLatitude(cursor.getDouble(7));
                 team.setLongitude(cursor.getDouble(8));
@@ -221,7 +221,7 @@ public class TeamDataSource {
             //values.put("imgId", team.getImgId());
             values.put("isFavorite", team.getIsFavorite());
             values.put("rating", team.getRating());
-            values.put("phone", team.getCellphone());
+            values.put("phone", team.getcellNumber());
             values.put("latitude", team.getLatitude());
             values.put("longitude", team.getLongitude());
 
@@ -249,7 +249,7 @@ public class TeamDataSource {
             //values.put("imgId", team.getImgId());
             values.put("isFavorite", team.getIsFavorite());
             values.put("rating", team.getRating());
-            values.put("phone", team.getCellphone());
+            values.put("phone", team.getcellNumber());
             values.put("latitude", team.getLatitude());
             values.put("longitude", team.getLongitude());
 

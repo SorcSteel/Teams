@@ -153,7 +153,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
             @Override
             public boolean onLongClick(View arg0) {
-                checkPhonePermission(team.getCellphone());
+                checkPhonePermission(team.getcellNumber());
                 return false;
             }
         });
@@ -163,7 +163,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
             @Override
             public boolean onLongClick(View arg0) {
-                checkPhonePermission(team.getCellphone());
+                checkPhonePermission(team.getcellNumber());
                 return false;
             }
         });
@@ -359,7 +359,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
         editName.setText(team.getName());
         editCity.setText(team.getCity());
-        editCellPhone.setText(team.getCellphone());
+        editCellPhone.setText(team.getcellNumber());
         txtRating.setText(String.valueOf(team.getRating()));
 
         ImageButton teamPhoto = findViewById(R.id.imgTeamPhoto);

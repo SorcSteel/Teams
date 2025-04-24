@@ -16,7 +16,7 @@ public class Team implements Serializable {
     private int id;
     private String name;
     private String city;
-    private String cellphone;
+    private String cellNumber;
     private float rating;
     private boolean isfavorite;
     private Double latitude;
@@ -34,7 +34,7 @@ public class Team implements Serializable {
         return "Id: " + id +
                 ", name: " + name +
                 ", city: " + city +
-                ", cellphone: " + cellphone +
+                ", cellphone: " + cellNumber +
                 ", rating: " + rating +
                 ", isfavorite: " + isfavorite +
                 ", latitude: " + latitude +
@@ -45,7 +45,7 @@ public class Team implements Serializable {
         return  id + "|" +
                 name + "|" +
                 city + "|" +
-                cellphone + "|" +
+                cellNumber + "|" +
                 rating + "|" +
                 isfavorite + "|" +
                 latitude + "|" +
@@ -79,12 +79,12 @@ public class Team implements Serializable {
         this.city = city;
     }
 
-    public String getCellphone() {
-        return cellphone;
+    public String getcellNumber() {
+        return cellNumber;
     }
 
-    public void setCellphone(String cellphone) {
-        this.cellphone = cellphone;
+    public void setcellNumber(String cellNumber) {
+        this.cellNumber = cellNumber;
     }
 
     public float getRating() {
@@ -142,7 +142,7 @@ public class Team implements Serializable {
     public Team(int id,
                 String name,
                 String city,
-                String cellphone,
+                String cellNumber,
                 float rating,
                 boolean isfavorite,
                 Double latitude,
@@ -150,7 +150,7 @@ public class Team implements Serializable {
         this.id = id;
         this.name = name;
         this.city = city;
-        this.cellphone = cellphone;
+        this.cellNumber = cellNumber;
         this.rating = rating;
         this.isfavorite = isfavorite;
         this.latitude = latitude;
@@ -159,13 +159,13 @@ public class Team implements Serializable {
     public Team(int id,
                  String name,
                  String city,
-                 String cellphone,
+                 String cellNumber,
                  float rating,
                  boolean isfavorite) {
         this.id = id;
         this.name = name;
         this.city = city;
-        this.cellphone = cellphone;
+        this.cellNumber = cellNumber;
         this.rating = rating;
         this.isfavorite = isfavorite;
         this.latitude = 0.0;
@@ -176,7 +176,7 @@ public class Team implements Serializable {
             this.setId(item.getInt("id"));
             this.setName(item.getString("name"));
             this.setCity(item.getString("city"));
-            this.setCellphone(item.getString("cellNumber"));
+            this.setcellNumber(item.getString("cellNumber"));
             this.setRating((float)item.getDouble("rating"));
             this.setIsFavorite(item.getBoolean("isFavorite"));
             this.setLatitude(item.getDouble("latitude"));
@@ -202,7 +202,7 @@ public class Team implements Serializable {
     {
         this.name = "name";
         this.city = "city";
-        this.cellphone = "cellphone";
+        this.cellNumber = "cellNumber";
         this.rating = 3.0f;
         this.isfavorite = false;
     }
@@ -226,7 +226,7 @@ public class Team implements Serializable {
                 this.setCity(value);
                 break;
             case R.id.editCell:
-                this.setCellphone(value);
+                this.setcellNumber(value);
                 break;
         }
         Log.d(TAG, "setControlText: " + value);
@@ -239,7 +239,7 @@ public class Team implements Serializable {
             item.put("id", id);
             item.put("name", name);
             item.put("city", city);
-            item.put("cellNumber", cellphone);
+            item.put("cellNumber", cellNumber);
             item.put("latitude", latitude);
             item.put("longitude", longitude);
             item.put("rating", rating);
