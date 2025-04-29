@@ -56,7 +56,7 @@
                 android:layout_height="wrap_content"
                 android:id="@+id/txtName"
                 android:text="@string/name"
-                android:textSize="24dp"
+                android:textSize="@dimen/_24sp"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="16dp"
                 app:layout_constraintStart_toStartOf="parent"
@@ -66,10 +66,10 @@
                 android:layout_height="wrap_content"
                 android:id="@+id/etName"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/eight"
                 android:inputType="textPersonName"
                 android:hint="@string/enter_name"
-                android:textSize="24dp"
+                android:textSize="@dimen/_24sp"
                 app:layout_constraintTop_toBottomOf="@id/txtName"
                 app:layout_constraintStart_toStartOf="parent"/>
 
@@ -93,23 +93,32 @@
                 android:layout_height="wrap_content"
                 android:id="@+id/txtCity"
                 android:text="@string/city"
-                android:textSize="24dp"
+                android:textSize="@dimen/_24sp"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/eight"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/etName"/>
             <EditText
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/etCity"
-                android:textSize="24dp"
+                android:textSize="@dimen/_24sp"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/eight"
                 android:inputType="textPersonName"
                 android:hint="@string/enter_city"
                 app:layout_constraintTop_toBottomOf="@id/txtCity"
                 app:layout_constraintStart_toStartOf="parent"/>
-
+            <ToggleButton
+                android:id="@+id/buttonGetLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:checked="false"
+                app:layout_constraintEnd_toEndOf="@id/imgTeamPhoto"
+                app:layout_constraintTop_toBottomOf="@id/imgTeamPhoto"
+                android:text="@string/toggleButton"/>
 
             <TextView
                 android:id="@+id/textCell"
@@ -117,8 +126,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_marginLeft="4dp"
-                android:textSize="24dp"
-                android:layout_marginTop="16dp"
+                android:textSize="@dimen/_24sp"
+                android:layout_marginTop="@dimen/eight"
                 android:text="@string/cell_phone"
                 app:layout_constraintStart_toStartOf="@+id/etCity"
                 app:layout_constraintTop_toBottomOf="@+id/etCity" />
@@ -129,7 +138,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:ems="8"
-                android:textSize="24dp"
+                android:textSize="@dimen/_24sp"
                 android:imeOptions="actionNext"
                 android:inputType="phone"
                 app:layout_constraintTop_toBottomOf="@id/textCell"
@@ -139,6 +148,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
+                android:id="@+id/ratingBar"
                 app:layout_constraintTop_toBottomOf="@id/editCell">
 
                 <TextView
@@ -147,7 +157,7 @@
                     android:id="@+id/txtView_rating"
                     android:text="@string/rating"
                     android:layout_marginStart="16dp"
-                    android:textSize="24dp"
+                    android:textSize="@dimen/_24sp"
                     android:textColor="@color/black" />
 
                 <TextView
@@ -157,8 +167,7 @@
                     android:layout_marginStart="16dp"
                     android:textColor="@color/black"
                     android:layout_weight="1"
-                    android:textSize="24dp"
-                    android:layout_marginBottom="96dp"
+                    android:textSize="@dimen/_24sp"
                     app:layout_constraintStart_toEndOf="@id/txtView_rating"/>
 
                 <Button
@@ -167,11 +176,46 @@
                     android:id="@+id/btnRating"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
-                    android:layout_marginRight="8dp"
                     android:text="@string/rate">
                 </Button>
 
             </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <fragment
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:id="@+id/map"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="@dimen/eight"
+                android:layout_marginEnd="@dimen/eight"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ratingBar"
+                class="com.google.android.gms.maps.SupportMapFragment" />
+
+            <RadioGroup
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/radioGroupMapType"
+                android:layout_marginStart="@dimen/eight"
+                android:layout_marginTop="@dimen/eight"
+                app:layout_constraintStart_toStartOf="@id/map"
+                app:layout_constraintTop_toTopOf="@+id/map" >
+
+                <RadioButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/radioButtonNormal"
+                    android:text="@string/normal"
+                    android:layout_weight="1" />
+                <RadioButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/radioButtonSatellite"
+                    android:text="@string/satellite"
+                    android:layout_weight="1" />
+
+            </RadioGroup>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

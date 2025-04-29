@@ -6,4 +6,6 @@
     <dimen name="minmax">48dp</dimen>
     <dimen name="photo_sm">200px</dimen>
     <dimen name="photo_med">350px</dimen>
+    <dimen name="_24sp">24sp</dimen>
+    <dimen name="_48sp">48sp</dimen>
 </resources>
