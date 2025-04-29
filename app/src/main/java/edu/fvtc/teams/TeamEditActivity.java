@@ -1,5 +1,4 @@
 package edu.fvtc.teams;
-
 import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 import android.app.Activity;
 import android.content.Intent;
@@ -67,6 +66,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
     LocationRequest locationRequest;
     LocationCallback locationCallback;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -84,14 +84,13 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         this.setTitle("Team Id: " + extras.getInt("teamid"));
         teamId = extras.getInt("teamid");
 
-        initImageButton();
-        initCallFunction();
         initRatingButton();
         initSaveButton();
         initTextChanged(R.id.etName);
         initTextChanged(R.id.etCity);
         initTextChanged(R.id.editCell);
-
+        initCallFunction();
+        initImageButton();
         initMapTypeButtons();
 
         initToggleButton();
@@ -171,7 +170,6 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         super.onPause();
         stopLocationUpdates();
     }
-
     private void createLocationCallback() {
         locationCallback = new LocationCallback() {
             @Override
@@ -180,7 +178,6 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
                 if(locationResult == null)
                     return;
-
                 for (Location location : locationResult.getLocations()) {
                     Log.d(TAG, "onLocationResult: Lat: " + location.getLatitude() +
                             " Lon: " + location.getLongitude() +
@@ -197,7 +194,6 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         locationRequest.setInterval(3000);
         locationRequest.setFastestInterval(3000);
         locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
-
     }
 
     private void initMapTypeButtons() {
@@ -205,17 +201,18 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
         rgMapType.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
-            public void onCheckedChanged(RadioGroup radioGroup, int i) {
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
                 RadioButton rbNormal = findViewById(R.id.radioButtonNormal);
                 if(rbNormal.isChecked()){
+                    Log.d(TAG, "onCheckedChanged: Normal" );
                     gMap.setMapType(GoogleMap.MAP_TYPE_NORMAL);
                 }
                 else {
+                    Log.d(TAG, "onCheckedChanged: Satellite");
                     gMap.setMapType(GoogleMap.MAP_TYPE_SATELLITE);
                 }
             }
         });
-
     }
 
     private void initImageButton() {
@@ -269,7 +266,9 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
                     }
                 }
-            });private void initCallFunction() {
+            });
+
+    private void initCallFunction() {
         EditText editPhone = (EditText) findViewById(R.id.editCell);
         editPhone.setOnLongClickListener(new View.OnLongClickListener() {
 
@@ -326,6 +325,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         }
     }
 
+
     private void initTeam(int teamId) {
 
         try{
@@ -341,6 +341,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
                             TeamEditActivity.this.setTitle(team.getName());
                             RebindScreen();
                         }
+
                     }, Team.class);
 
             Log.d(TAG, "initTeam: End");
@@ -372,7 +373,6 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         editCity.setEnabled(checked);
         editCellPhone.setEnabled(checked);
         btnRating.setEnabled(checked);
-
 
         ImageButton picture = findViewById(R.id.imgTeamPhoto);
         picture.setEnabled(checked);
@@ -428,10 +428,6 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
                             }, Team.class);
                     Log.d(TAG, "onClick: End with Update");
                 }
-
-                //FileIO.writeFile(TeamListActivity.FILENAME,
-                //                 TeamEditActivity.this,
-                //                TeamListActivity.createTeamArray(teams));
             }
         });
     }
@@ -492,6 +488,7 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         }
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
+        mapFragment.getMapAsync(this);
 
     }
 
@@ -506,15 +503,14 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
     @Override
     public void onMapReady(@NonNull GoogleMap googleMap) {
-        try {
+        try{
             Log.d(TAG, "onMapReady: Start");
 
             gMap = googleMap;
 
-
             Log.d(TAG, "onMapReady: End");
         }
-        catch (Exception e)
+        catch(Exception e)
         {
             Log.d(TAG, "onMapReady: " + e.getMessage());
         }
