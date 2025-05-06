@@ -1,9 +1,12 @@
 package edu.fvtc.teams;
 import static android.content.pm.PackageManager.PERMISSION_GRANTED;
+import static com.google.android.gms.location.LocationRequest.Builder.IMPLICIT_MIN_UPDATE_INTERVAL;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Point;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Build;
@@ -13,6 +16,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -41,9 +45,14 @@ import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.Priority;
+import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
+import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
@@ -124,6 +133,18 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
         loading = false;
     }
 
+    private void initUseGPS() {
+        ToggleButton buttonGetLocation = findViewById(R.id.buttonGetLocation);
+
+        buttonGetLocation.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Log.d(TAG, "onClick: Setting UseGPS: True");
+                bUseGPS = buttonGetLocation.isChecked();
+            }
+        });
+
+    }
     private void startLocationUpdates() {
         Log.d(TAG, "startLocationUpdates: ");
 
@@ -182,18 +203,30 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
                     Log.d(TAG, "onLocationResult: Lat: " + location.getLatitude() +
                             " Lon: " + location.getLongitude() +
                             " Accuracy: " + location.getAccuracy());
+                    if(bUseGPS)
+                    {
+                        team.setLongitude(location.getLongitude());
+                        team.setLatitude(location.getLatitude());
+                        RebindScreen();
+                    }
                 }
-                RebindScreen();
             }
         };
     }
 
     private void createLocationRequest() {
         Log.d(TAG, "createLocationRequest: ");
-        locationRequest = LocationRequest.create();
-        locationRequest.setInterval(3000);
-        locationRequest.setFastestInterval(3000);
-        locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
+        //locationRequest = LocationRequest.create();
+        //locationRequest.setInterval(3000);
+        //locationRequest.setFastestInterval(3000);
+        //locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
+
+        locationRequest = new LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 10000)
+                .setWaitForAccurateLocation(false)
+                .setMinUpdateIntervalMillis(IMPLICIT_MIN_UPDATE_INTERVAL)
+                .setMaxUpdateDelayMillis(3000)
+                .build();
+
     }
 
     private void initMapTypeButtons() {
@@ -503,16 +536,37 @@ public class TeamEditActivity extends AppCompatActivity implements RaterDialog.S
 
     @Override
     public void onMapReady(@NonNull GoogleMap googleMap) {
-        try{
-            Log.d(TAG, "onMapReady: Start");
-
+        try {
+            Log.d(TAG, "onMapReady: Begin");
             gMap = googleMap;
+            gMap.setMapType(GoogleMap.MAP_TYPE_NORMAL);
 
-            Log.d(TAG, "onMapReady: End");
-        }
-        catch(Exception e)
-        {
-            Log.d(TAG, "onMapReady: " + e.getMessage());
+            Point point = new Point();
+            WindowManager windowManager = getWindowManager();
+            windowManager.getDefaultDisplay().getSize(point);
+
+            if(team != null)
+            {
+                LatLngBounds.Builder builder = new LatLngBounds.Builder();
+                String info = team.getName() + ", " + team.getCity() + ": " + team.getRating();
+                Log.d(TAG, "onMapReady: " + info);
+
+                LatLng marker = new LatLng(team.getLatitude(), team.getLongitude());
+                builder.include(marker);
+
+                gMap.addMarker(new MarkerOptions()
+                        .position(marker)
+                        .title(team.getName())
+                        .snippet(team.getCity()));
+
+                gMap.animateCamera(CameraUpdateFactory.newLatLngZoom(marker, 13f));
+            }
+            else {
+                Log.d(TAG, "onMapReady: No Team");
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 }
